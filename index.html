@@ -499,7 +499,27 @@ input:focus,textarea:focus{
   box-shadow:0 8px 24px -12px var(--accent)
 }
 textarea{min-height:140px;resize:vertical}
-input[type=tel]{text-align:right}
+.phone-field{
+  display:flex;align-items:stretch;width:100%;overflow:hidden;
+  border:1px solid var(--line);border-radius:16px;
+  background:rgba(255,255,255,.06);
+  transition:transform .25s var(--ease),border-color .25s,box-shadow .25s
+}
+.phone-prefix{
+  display:grid;place-items:center;flex:none;min-width:76px;
+  padding:0 16px;border-inline-end:1px solid var(--line);
+  color:var(--soft);font-weight:600
+}
+.phone-field input{
+  flex:1;min-width:0;width:auto;border:0;border-radius:0;
+  background:transparent;text-align:left;direction:ltr
+}
+.phone-field input:focus{outline:0;transform:none;box-shadow:none}
+.phone-field:focus-within{
+  outline:2px solid var(--accent);outline-offset:1px;
+  transform:translateY(-2px);box-shadow:0 8px 24px -12px var(--accent)
+}
+[data-theme=light] .phone-field input{background:transparent}
 form>*{opacity:0;translate:0 20px;transition:opacity .6s var(--ease),translate .6s var(--ease),transform .25s var(--ease)}
 .in form>*{opacity:1;translate:none}
 .in form>*:nth-child(4){transition-delay:.1s}
@@ -2048,7 +2068,11 @@ document.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{
       <input type="hidden" name="access_key" value="3bd87dea-4344-4839-8471-74edc933c9d9">
       <input type="hidden" name="subject" value="رسالة جديدة من موقع حسابك">
       <input type="text" name="name" placeholder="الاسم" aria-label="الاسم" required>
-      <input type="tel" name="phone" value="+970" placeholder="+970 5X XXX XXXX" aria-label="رقم الجوال" dir="ltr" inputmode="tel" pattern="\+970[0-9 ]{8,12}" title="أدخل رقم جوال فلسطيني يبدأ بـ +970" required>
+      <div class="phone-field" dir="ltr">
+        <span class="phone-prefix" aria-hidden="true">+970</span>
+        <input type="tel" data-phone-input placeholder="5X XXX XXXX" aria-label="رقم الجوال بعد رمز الدولة +970" dir="ltr" inputmode="tel" autocomplete="tel-national" pattern="[0-9 ]{8,12}" title="أدخل رقم جوال فلسطيني بدون رمز الدولة +970" maxlength="12" required>
+        <input type="hidden" name="phone" data-phone-full value="">
+      </div>
       <textarea name="message" placeholder="رسالتك..." aria-label="رسالتك" required></textarea>
       <button type="submit">إرسال</button>
     </form>
@@ -2183,8 +2207,13 @@ var SOCIAL={
   });
   var box=d.getElementById('socialBox');if(box&&any)box.hidden=false;
 })();
-var fm=$('#contactForm')[0],fb=fm.querySelector('button');
-fm.addEventListener('submit',function(){fb.classList.add('busy')});
+var fm=$('#contactForm')[0],fb=fm.querySelector('button'),
+    phoneInput=fm.querySelector('[data-phone-input]'),
+    phoneFull=fm.querySelector('[data-phone-full]');
+fm.addEventListener('submit',function(){
+  phoneFull.value='+970 '+phoneInput.value.trim();
+  fb.classList.add('busy');
+});
 addEventListener('pageshow',function(){fb.classList.remove('busy')});
 
 
