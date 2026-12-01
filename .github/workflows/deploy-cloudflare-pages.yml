@@ -39,5 +39,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy deploy-site --project-name=hesabak-cdw --branch=main
+          command: pages deploy deploy-site --project-name=hesabak-gaza --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
