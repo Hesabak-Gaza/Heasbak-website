@@ -160,8 +160,6 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0
   box-shadow:0 12px 32px -12px var(--accent)
 }
 .btn:active,form button:active{transform:scale(.97)}
-.price-pill{display:inline-flex;align-items:baseline;gap:6px;margin:14px 0 0;padding:8px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font-size:.95rem}
-.price-pill b{font-size:1.3rem;color:var(--accent)}
 .btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--accent);filter:none;box-shadow:0 12px 32px -16px var(--accent)}
 .btn::before,form button::before{
@@ -469,6 +467,13 @@ p{color:var(--soft)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{margin-top:12px;font-size:.98rem;animation:faqIn .35s var(--ease)}
 @keyframes faqIn{from{opacity:0;transform:translateY(-8px)}}
+.faq-more{margin-top:26px;font-size:.95rem;color:var(--soft)}
+.faq-more a{
+  color:var(--ink);font-weight:700;text-decoration:none;
+  border-bottom:2px solid var(--accent);padding-bottom:1px;
+  transition:color .25s,border-color .25s
+}
+.faq-more a:hover{color:var(--accent)}
 
 @supports (interpolate-size: allow-keywords){
   :root{interpolate-size:allow-keywords}
@@ -624,7 +629,6 @@ footer nav a:hover{background-size:100% 2px;color:var(--ink)}
     <div>
       <h1 class="sp" data-split>ديونك مرتبة،<br>وعملاؤك مطمئنون.</h1>
       <p class="sub rv" style="--d:.6s">دفتر ديون رقمي لمحلك. سجّل، حصّل، وشارك كشف الحساب برمز QR.</p>
-      <p class="price-pill rv" style="--d:.7s"><b>50 ₪</b> / شهريًا</p>
       <div class="cta-row rv" style="--d:.8s">
         <a class="btn" href="#contact">حمّل التطبيق الآن</a>
         <a class="btn ghost" href="#phone">جرّب الدفتر بنفسك</a>
@@ -2025,6 +2029,7 @@ document.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{
       <p>صدّر نسخة احتياطية من الهاتف القديم، ثم استوردها على الهاتف الجديد من داخل التطبيق.</p>
     </details>
   </div>
+  <p class="faq-more rv">إذا عندك استفسار، <a href="#contact">تواصل معنا</a>.</p>
 </div></section>
 
 <!-- ============ CONTACT ============ -->
