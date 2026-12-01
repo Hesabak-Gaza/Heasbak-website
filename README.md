@@ -13,7 +13,7 @@
 - **دعم الوضع الليلي** — يتبع إعدادات النظام تلقائيًا عبر `prefers-color-scheme`.
 - **عربي بالكامل** — `dir="rtl"` وخط **IBM Plex Sans Arabic** من Google Fonts.
 - **حركات عند التمرير** — ظهور العناصر تدريجيًا باستخدام `IntersectionObserver`، مع احترام `prefers-reduced-motion`.
-- **نموذج تواصل** — يرسل الرسائل عبر خدمة [Web3Forms](https://web3forms.com) بدون الحاجة إلى خادم خلفي.
+- **نموذج تواصل** — يرسل الرسائل عبر خدمة [Formspree](https://formspree.io) بدون الحاجة إلى خادم خلفي.
 - **أداء خفيف** — لا صور ملوّنة أو مكتبات خارجية؛ الشعار ورمز QR مرسومان بـ SVG مضمّن.
 
 ---
@@ -22,7 +22,7 @@
 
 | القسم | المعرّف | الوصف |
 |---|---|---|
-| الواجهة الرئيسية (Hero) | — | العنوان الرئيسي، أزرار التحميل، ومعاينة تفاعلية لواجهة التطبيق |
+| الواجهة الرئيسية (Hero) | — | العنوان الرئيسي، زر طلب التطبيق، ومعاينة تفاعلية لواجهة التطبيق |
 | شريط الثقة | — | رقم التجار ومجالات الاستخدام |
 | الميزات | `#features` | بطاقات شبكية (Bento): كشف الحساب بالـ QR، الديون والتسديدات، العمل بدون إنترنت |
 | كيف يعمل | `#how` | ثلاث خطوات: سجّل العميل، أضف الحركات، شارك الكشف |
@@ -49,21 +49,30 @@ python -m http.server 8000
 
 ### النشر
 
-بما أن المشروع ملف HTML ثابت، يمكن نشره على أي استضافة ساكنة مثل Cloudflare Pages أو GitHub Pages أو Netlify بوضع `index.html` في جذر المشروع.
+يُنشر الموقع تلقائيًا على [Cloudflare Pages](https://hesabak-cdw.pages.dev/) عبر GitHub Actions عند دفع تغييرات `index.html` أو سير العمل إلى فرع `main`. ينشئ سير العمل مجلد نشر مؤقتًا يحتوي على `index.html` فقط، ولا يرفع ملفات التوثيق أو الإعدادات أو الملفات المحلية.
+
+قبل أول نشر، أضف الأسرار التالية في إعدادات المستودع ضمن **Settings → Secrets and variables → Actions**:
+
+- `CLOUDFLARE_API_TOKEN` — رمز Cloudflare API بصلاحية **Account → Cloudflare Pages → Edit**.
+- `CLOUDFLARE_ACCOUNT_ID` — معرّف حساب Cloudflare.
+
+يوفّر GitHub تلقائيًا `GITHUB_TOKEN` الذي يحتاجه الإجراء لإنشاء سجل النشر.
+
+يمكن تشغيل سير العمل يدويًا من تبويب **Actions**، على فرع `main` فقط.
 
 ---
 
 ## إعداد نموذج التواصل
 
-النموذج في قسم `#contact` يستخدم Web3Forms عبر حقل `access_key` المخفي:
+النموذج في قسم `#contact` يستخدم Formspree عبر الوجهة:
 
-```html
-<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+```text
+https://formspree.io/f/moejlvdv
 ```
 
-- رقم الجوال مقيّد حاليًا بنمط أرقام فلسطينية يبدأ بـ `+970` (سمة `pattern`).
-- لاستخدام مفتاح خاص بك، أنشئ مفتاحًا من [web3forms.com](https://web3forms.com) واستبدل القيمة.
-- يُفضّل إبقاء المفتاح في متغير بيئة وعدم رفعه إلى المستودع إن كان حساسًا؛ لاحظ أن `.env` مُستثنى مسبقًا في `.gitignore`، لكن المفتاح هنا مضمّن داخل HTML العام.
+- لا يحتاج النموذج إلى مفتاح API داخل HTML.
+- يظهر رمز الدولة `+970` منفصلًا، ويُضاف إلى رقم الجوال عند إرسال النموذج.
+- لتغيير وجهة النموذج، حدّث قيمة `action` في عنصر `<form>`.
 
 ---
 
@@ -71,8 +80,14 @@ python -m http.server 8000
 
 ```
 hesabak-landing/
-├── index.html   # الصفحة كاملة (HTML + CSS + JS)
-├── .gitignore   # استثناءات: .wrangler/ و .env
+├── index.html
+├── AGENTS.md
+├── improvements.md
+├── .github/
+│   ├── copilot-instructions.md
+│   └── workflows/
+│       └── deploy-cloudflare-pages.yml
+├── .gitignore
 └── README.md
 ```
 
@@ -99,7 +114,7 @@ hesabak-landing/
 
 ## التقنيات
 
-HTML5 · CSS3 (متغيرات، Grid، Flexbox) · JavaScript خام · Google Fonts · Web3Forms
+HTML5 · CSS3 (متغيرات، Grid، Flexbox) · JavaScript خام · Google Fonts · Formspree · Cloudflare Pages
 
 ---
 
